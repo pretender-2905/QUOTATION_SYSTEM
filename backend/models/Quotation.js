@@ -8,7 +8,7 @@ const quotationItemSchema = new mongoose.Schema({
 });
 
 const quotationSchema = new mongoose.Schema({
-  quotationNumber: { type: String, required: true, unique: true },
+  quotationNumber: { type: String,  unique: true },
   customer: { type: mongoose.Schema.Types.ObjectId, ref: 'Customer', required: true },
   items: [quotationItemSchema],
   subtotal: { type: Number, required: true },
@@ -27,6 +27,8 @@ const quotationSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now }
 });
 
+quotationSchema.index({ createdBy: 1, createdAt: -1 });
+
 // Auto-increment quotation number
 quotationSchema.pre('save', async function(next) {
   if (this.isNew) {
@@ -35,5 +37,8 @@ quotationSchema.pre('save', async function(next) {
   }
   next();
 });
+
+
+
 
 export default mongoose.model('Quotation', quotationSchema);
